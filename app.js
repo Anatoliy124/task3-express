@@ -8,6 +8,7 @@ export default (express, bodyParser, createReadStream, crypto, http) => {
   app.use((req, res, next) => {
     res.set('Access-Control-Allow-Origin', '*');
     res.set('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,OPTIONS,DELETE');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, ngrok-skip-browser-warning');
 
     if (req.method === 'OPTIONS') {
       return res.sendStatus(200);
